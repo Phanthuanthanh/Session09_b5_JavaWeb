@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="#{app.title}">RikkeiMall</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f6f7fb;
+            color: #222;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        .nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 0 24px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #0b57d0;
+            background: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .actions a {
+            text-decoration: none;
+            background: #0b57d0;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+        .muted {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a th:href="@{/?lang=en}" th:text="#{language.english}">English</a>
+        <a th:href="@{/?lang=vi}" th:text="#{language.vietnamese}">Tiếng Việt</a>
+        <a th:href="@{/?lang=ja}" th:text="#{language.japanese}">日本語</a>
+        <a th:href="@{/?lang=ko}" th:text="#{language.korean}">한국어</a>
+    </div>
+
+    <div class="card">
+        <p class="muted" th:text="#{lang.note}">Use the menu to change language.</p>
+        <h1 th:text="#{greeting}">Hello</h1>
+        <p>
+            <strong th:text="#{menu.home}">Home</strong> |
+            <strong th:text="#{menu.cart}">Cart</strong> |
+            <strong th:text="#{menu.promotion}">Promotion</strong> |
+            <strong th:text="#{menu.login}">Login</strong>
+        </p>
+        <div class="actions">
+            <a th:href="@{/?lang=vi}" th:text="#{language.vietnamese}">Tiếng Việt</a>
+            <a th:href="@{/?lang=ja}" th:text="#{language.japanese}">日本語</a>
+            <a th:href="@{/?lang=ko}" th:text="#{language.korean}">한국어</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
